@@ -1,0 +1,8 @@
+# Virtual environment
+.venv/
+
+# Generated logs
+logs/
+
+# Local write-ups not meant for the repo
+week1.txt
