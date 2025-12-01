@@ -6,3 +6,11 @@ logs/
 
 # Local write-ups not meant for the repo
 week1.txt
+week2.txt
+
+# Downloaded datasets
+mnist_data/
+
+# Python cache artifacts
+__pycache__/
+*.py[cod]
