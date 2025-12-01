@@ -1,0 +1,12 @@
+2025-11-17 15:07:56,395 [INFO] Starting simulation run: week1_run_20251117-150756
+2025-11-17 15:07:56,395 [INFO] Running heuristic: baseline
+2025-11-17 15:07:56,399 [INFO] Heuristic baseline | avg_iter=252.53 ms | avg_idle=76.89 ms | util=0.31
+2025-11-17 15:07:56,399 [INFO] Running heuristic: round_robin
+2025-11-17 15:07:56,400 [INFO] Heuristic round_robin | avg_iter=238.80 ms | avg_idle=57.07 ms | util=0.33
+2025-11-17 15:07:56,400 [INFO] Running heuristic: greedy
+2025-11-17 15:07:56,400 [INFO] Heuristic greedy | avg_iter=236.17 ms | avg_idle=46.04 ms | util=0.35
+2025-11-17 15:07:56,400 [INFO] Running heuristic: crux_like
+2025-11-17 15:07:56,400 [INFO] Heuristic crux_like | avg_iter=255.57 ms | avg_idle=75.43 ms | util=0.32
+2025-11-17 15:07:56,401 [INFO] Running heuristic: random
+2025-11-17 15:07:56,401 [INFO] Heuristic random | avg_iter=242.11 ms | avg_idle=55.09 ms | util=0.34
+2025-11-17 15:07:56,401 [INFO] Saved summary to /Users/adrianpena/Documents/RL/GPU_Scheduling/logs/latest_run.json

@@ -1,0 +1,37 @@
+[
+  {
+    "rank": 1,
+    "iteration": 0,
+    "compute_ms": 30.639459000667557,
+    "comm_ms": 2.1309170115273446,
+    "device": "cpu"
+  },
+  {
+    "rank": 1,
+    "iteration": 1,
+    "compute_ms": 8.369666989892721,
+    "comm_ms": 6.287708005402237,
+    "device": "cpu"
+  },
+  {
+    "rank": 1,
+    "iteration": 2,
+    "compute_ms": 11.0395000083372,
+    "comm_ms": 1.9505840027704835,
+    "device": "cpu"
+  },
+  {
+    "rank": 1,
+    "iteration": 3,
+    "compute_ms": 10.69908298086375,
+    "comm_ms": 1.8848750041797757,
+    "device": "cpu"
+  },
+  {
+    "rank": 1,
+    "iteration": 4,
+    "compute_ms": 10.031499987235293,
+    "comm_ms": 2.232917002402246,
+    "device": "cpu"
+  }
+]

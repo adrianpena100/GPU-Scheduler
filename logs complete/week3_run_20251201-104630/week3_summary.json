@@ -1,0 +1,78 @@
+{
+  "timestamp": "week3_run_20251201-104630",
+  "scenario_a_light": {
+    "source": "real_ddp_traces",
+    "week2_dir": "/Users/adrianpena/Documents/RL/GPU_Scheduling/logs/week2_run_20251201-093327",
+    "avg_compute_ms": 15.082991795497946,
+    "avg_comm_ms": 2.8791750053642318,
+    "results": [
+      {
+        "heuristic": "baseline",
+        "avg_iteration_time_ms": 21.768491808325052,
+        "avg_idle_time_ms": 2.3576249048346654,
+        "avg_utilization": 0.674563117605762
+      },
+      {
+        "heuristic": "round_robin",
+        "avg_iteration_time_ms": 21.787241601850837,
+        "avg_idle_time_ms": 2.393003899487667,
+        "avg_utilization": 0.6741012654796626
+      },
+      {
+        "heuristic": "greedy",
+        "avg_iteration_time_ms": 21.257633407367393,
+        "avg_idle_time_ms": 1.1136251065181568,
+        "avg_utilization": 0.686760719527044
+      },
+      {
+        "heuristic": "crux_like",
+        "avg_iteration_time_ms": 21.887016599066556,
+        "avg_idle_time_ms": 2.4965330958366394,
+        "avg_utilization": 0.6692664916129188
+      },
+      {
+        "heuristic": "random",
+        "avg_iteration_time_ms": 21.460833196761087,
+        "avg_idle_time_ms": 1.3349123968509957,
+        "avg_utilization": 0.6773011992635654
+      }
+    ]
+  },
+  "scenario_b_heavy": {
+    "source": "synthetic_traces",
+    "avg_compute_ms": 101.53241643770254,
+    "avg_comm_ms": 281.6619484677622,
+    "results": [
+      {
+        "heuristic": "baseline",
+        "avg_iteration_time_ms": 1546.857792678454,
+        "avg_idle_time_ms": 551.0155418347562,
+        "avg_utilization": 0.069240752093759
+      },
+      {
+        "heuristic": "round_robin",
+        "avg_iteration_time_ms": 1564.3980803839672,
+        "avg_idle_time_ms": 486.9644530009778,
+        "avg_utilization": 0.06526172139802795
+      },
+      {
+        "heuristic": "greedy",
+        "avg_iteration_time_ms": 1251.3940601578945,
+        "avg_idle_time_ms": 380.81227793546145,
+        "avg_utilization": 0.08105631170333868
+      },
+      {
+        "heuristic": "crux_like",
+        "avg_iteration_time_ms": 1034.5177283179046,
+        "avg_idle_time_ms": 502.59535358382686,
+        "avg_utilization": 0.09802888309091483
+      },
+      {
+        "heuristic": "random",
+        "avg_iteration_time_ms": 1536.1268454732901,
+        "avg_idle_time_ms": 475.95396907987794,
+        "avg_utilization": 0.06750292790760463
+      }
+    ]
+  }
+}

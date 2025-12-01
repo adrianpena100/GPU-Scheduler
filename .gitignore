@@ -1,12 +1,14 @@
 # Virtual environment
 .venv/
 
-# Generated logs
+# Generated logs (including all plots and traces)
 logs/
 
 # Local write-ups not meant for the repo
 week1.txt
 week2.txt
+week3.txt
+CHECKLIST.md
 
 # Downloaded datasets
 mnist_data/
@@ -14,3 +16,8 @@ mnist_data/
 # Python cache artifacts
 __pycache__/
 *.py[cod]
+PRESENTATION_SLIDES.md
+sigcomm24-crux.pdf
+view_results.sh
+run_week3_backup.py
+run_week3_clean_backup.py

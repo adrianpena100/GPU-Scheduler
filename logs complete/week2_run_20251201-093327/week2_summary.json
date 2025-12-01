@@ -1,0 +1,19 @@
+{
+  "world_size": 2,
+  "total_iterations": 5,
+  "avg_compute_ms": 15.082991795497946,
+  "avg_comm_ms": 2.8791750053642318,
+  "avg_iteration_time_ms": 17.962166800862178,
+  "per_rank": {
+    "0": {
+      "avg_compute_ms": 16.01014179759659,
+      "avg_comm_ms": 2.860949805472046,
+      "iterations": 5
+    },
+    "1": {
+      "avg_compute_ms": 14.155841793399304,
+      "avg_comm_ms": 2.8974002052564174,
+      "iterations": 5
+    }
+  }
+}

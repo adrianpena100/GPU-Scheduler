@@ -1,0 +1,35 @@
+2025-12-01 10:46:30,733 [INFO] ======================================================================
+2025-12-01 10:46:30,733 [INFO] Week 3: Integration & Dual-Scenario Validation
+2025-12-01 10:46:30,733 [INFO] ======================================================================
+2025-12-01 10:46:30,733 [INFO] SCENARIO A: Loading real DDP traces (light workload)...
+2025-12-01 10:46:30,733 [INFO] Using Week 2 run: /Users/adrianpena/Documents/RL/GPU_Scheduling/logs/week2_run_20251201-093327
+2025-12-01 10:46:30,734 [INFO] ✓ Loaded 10 REAL trace records from 2 ranks
+2025-12-01 10:46:30,734 [INFO] Light workload: 5 iterations, 2 GPUs
+2025-12-01 10:46:30,734 [INFO] Replaying light workload with all heuristics...
+2025-12-01 10:46:30,734 [INFO]       baseline: avg_iter=21.77ms, idle=2.36ms, util=0.675
+2025-12-01 10:46:30,734 [INFO]    round_robin: avg_iter=21.79ms, idle=2.39ms, util=0.674
+2025-12-01 10:46:30,734 [INFO]         greedy: avg_iter=21.26ms, idle=1.11ms, util=0.687
+2025-12-01 10:46:30,734 [INFO]      crux_like: avg_iter=21.89ms, idle=2.50ms, util=0.669
+2025-12-01 10:46:30,734 [INFO]         random: avg_iter=21.46ms, idle=1.33ms, util=0.677
+2025-12-01 10:46:30,734 [INFO] SCENARIO B: Generating synthetic heavy workload traces...
+2025-12-01 10:46:30,734 [INFO] Replaying heavy workload (OVERLAP model, 2 streams, 16 buckets, demo-crux=True) with all heuristics...
+2025-12-01 10:46:30,735 [INFO]       baseline: avg_iter=1546.86ms, idle=551.02ms, util=0.069
+2025-12-01 10:46:30,736 [INFO]    round_robin: avg_iter=1564.40ms, idle=486.96ms, util=0.065
+2025-12-01 10:46:30,736 [INFO]         greedy: avg_iter=1251.39ms, idle=380.81ms, util=0.081
+2025-12-01 10:46:30,736 [INFO]      crux_like: avg_iter=1034.52ms, idle=502.60ms, util=0.098
+2025-12-01 10:46:30,736 [INFO]         random: avg_iter=1536.13ms, idle=475.95ms, util=0.068
+2025-12-01 10:46:30,819 [INFO] ✓ Generated: 05_crux_wins_heavy_overlap.png
+2025-12-01 10:46:30,819 [INFO] Saved summary to: /Users/adrianpena/Documents/RL/GPU_Scheduling/logs/week3_run_20251201-104630/week3_summary.json
+2025-12-01 10:46:30,819 [INFO] Generating dual-scenario comparison plots...
+2025-12-01 10:46:30,929 [INFO] ✓ Generated: 01_dual_scenario_iteration_time.png
+2025-12-01 10:46:31,025 [INFO] ✓ Generated: 02_dual_scenario_idle_time.png
+2025-12-01 10:46:31,105 [INFO] ✓ Generated: 03_winner_comparison_chart.png
+2025-12-01 10:46:31,202 [INFO] ✓ Generated: 04_improvement_over_baseline.png
+2025-12-01 10:46:31,255 [INFO] ✓ Generated: 05_overlap_fraction_heavy.png
+2025-12-01 10:46:31,324 [INFO] ✓ Generated: 06_critical_path_vs_idle_heavy.png
+2025-12-01 10:46:31,324 [INFO] ======================================================================
+2025-12-01 10:46:31,324 [INFO] ✓ All plots generated successfully!
+2025-12-01 10:46:31,324 [INFO] ======================================================================
+2025-12-01 10:46:31,324 [INFO] ======================================================================
+2025-12-01 10:46:31,324 [INFO] ✅ Week 3 dual-scenario validation complete!
+2025-12-01 10:46:31,324 [INFO] ======================================================================

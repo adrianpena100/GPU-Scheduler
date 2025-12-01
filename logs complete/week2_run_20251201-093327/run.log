@@ -1,0 +1,5 @@
+2025-12-01 09:33:27,035 [INFO] Week 2 DDP trace collection: world_size=2, iterations=5
+2025-12-01 09:33:27,035 [INFO] Running DDP training: /Users/adrianpena/Documents/RL/GPU_Scheduling/.venv/bin/python /Users/adrianpena/Documents/RL/GPU_Scheduling/src/gpu_scheduler/train_ddp.py --world-size 2 --backend gloo --num-iterations 5 --outdir /Users/adrianpena/Documents/RL/GPU_Scheduling/logs/week2_run_20251201-093327/ddp_traces
+2025-12-01 09:33:33,220 [INFO] Saved Week 2 summary to /Users/adrianpena/Documents/RL/GPU_Scheduling/logs/week2_run_20251201-093327/week2_summary.json
+2025-12-01 09:33:33,220 [INFO] Updated latest pointer: /Users/adrianpena/Documents/RL/GPU_Scheduling/logs/latest_week2_run.json
+2025-12-01 09:33:33,220 [INFO] Week 2 run complete.

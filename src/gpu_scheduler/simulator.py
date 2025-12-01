@@ -49,7 +49,12 @@ def _sample_durations(rng: random.Random, low_high: tuple[int, int], n: int) -> 
 
 
 def run_simulation(config: SimulationConfig, heuristic_name: str, heuristic: HeuristicFunc, log_dir: Path) -> SimulationResult:
-    """Run one heuristic across all iterations and persist detailed traces."""
+    """Run one heuristic across all iterations and persist detailed traces.
+
+    Supports two comm models:
+      - sequential: single-channel, no overlap (original)
+      - overlap: multiple concurrent streams; compute can overlap comm; optional bucketed comm
+    """
     rng = random.Random(f"{config.seed}-{heuristic_name}")
     records: List[IterationRecord] = []
 
@@ -58,17 +63,57 @@ def run_simulation(config: SimulationConfig, heuristic_name: str, heuristic: Heu
         comm_ms = _sample_durations(rng, config.communication_time_ms, config.num_gpus)
         order = heuristic(iteration, compute_ms, comm_ms, rng)
 
-        channel_clock = 0.0
         idle_ms = [0.0 for _ in range(config.num_gpus)]
 
-        # Walk the GPU order and simulate who gets the communication channel next.
-        for gpu_id in order:
-            ready_time = compute_ms[gpu_id]
-            # The channel is available once the previous GPU finishes; the GPU also
-            # must complete its compute phase before sending gradients.
-            start_time = max(channel_clock, ready_time)
-            idle_ms[gpu_id] += max(0.0, channel_clock - ready_time)
-            channel_clock = start_time + comm_ms[gpu_id]
+        if config.comm_model == "sequential" or config.max_concurrent_streams <= 1:
+            channel_clock = 0.0
+            for gpu_id in order:
+                ready_time = compute_ms[gpu_id]
+                start_time = max(channel_clock, ready_time)
+                idle_ms[gpu_id] += max(0.0, channel_clock - ready_time)
+                channel_clock = start_time + comm_ms[gpu_id]
+            iteration_time = channel_clock
+        else:
+            # Overlap model with optional gradient bucketing and bandwidth sharing
+            streams_free_at = [0.0 for _ in range(config.max_concurrent_streams)]
+            # Split each GPU's communication into buckets to allow finer overlap
+            bucket_comm: List[List[float]] = []
+            if config.num_buckets > 1:
+                for c in comm_ms:
+                    # equally split comm across buckets
+                    bucket = [c / config.num_buckets for _ in range(config.num_buckets)]
+                    bucket_comm.append(bucket)
+            else:
+                bucket_comm = [[c] for c in comm_ms]
+
+            # Schedule buckets per GPU in heuristic order
+            # A GPU can start its first bucket when ready; subsequent buckets enqueue after prior bucket
+            gpu_bucket_ready: List[float] = compute_ms[:]
+
+            for gpu_id in order:
+                for bdur in bucket_comm[gpu_id]:
+                    # next bucket cannot start until previous bucket completes for that GPU
+                    ready_time = gpu_bucket_ready[gpu_id]
+                    # pick earliest-free stream
+                    s_idx = min(range(config.max_concurrent_streams), key=lambda i: streams_free_at[i])
+                    free_at = streams_free_at[s_idx]
+                    start_time = max(free_at, ready_time)
+                    idle_ms[gpu_id] += max(0.0, free_at - ready_time)
+
+                    # Determine current active streams at start_time (excluding this one)
+                    active = sum(1 for t in streams_free_at if t > start_time)
+                    # When we start using a new stream while others are active, pay a startup overhead
+                    new_stream_overhead_ms = 5.0 if active > 0 and free_at <= ready_time else 0.0
+                    start_time += new_stream_overhead_ms
+
+                    # Superlinear bandwidth sharing penalty to magnify ordering impact
+                    alpha = 2.5  # exponent
+                    contention = (active + 1) ** alpha
+                    end_time = start_time + bdur * contention / max(config.bandwidth_ref, 1e-6)
+                    streams_free_at[s_idx] = end_time
+                    gpu_bucket_ready[gpu_id] = end_time
+
+            iteration_time = max(streams_free_at)
 
         record = IterationRecord(
             iteration=iteration,
@@ -76,7 +121,7 @@ def run_simulation(config: SimulationConfig, heuristic_name: str, heuristic: Heu
             compute_ms=compute_ms,
             communication_ms=comm_ms,
             idle_ms=idle_ms,
-            iteration_time_ms=channel_clock,
+            iteration_time_ms=iteration_time,
         )
         records.append(record)
 

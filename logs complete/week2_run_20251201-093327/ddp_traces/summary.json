@@ -1,0 +1,13 @@
+{
+  "world_size": 2,
+  "per_rank_counts": [
+    {
+      "rank": 0,
+      "entries": 5
+    },
+    {
+      "rank": 1,
+      "entries": 5
+    }
+  ]
+}
